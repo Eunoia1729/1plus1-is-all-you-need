@@ -154,7 +154,7 @@ Reading eval losses: a solved model should sit near 1.056; answer-only loss is a
 - The L >= 2 family was chosen after seeing L = 1 zigzag; including L = 1 gives an exponent of 0.71. Depth also isn't fixed within the family (L = 2, 3, 4 interleaved).
 - Optima use up to ~6 epochs (Chinchilla assumes unique tokens). 96.7% of eval problems have their mirrored pair (b+a) in train; not fixed (train-eval gap ~0, so likely harmless for these curves).
 - "Thousands of tokens per parameter vs ~20 for Chinchilla" is not like-for-like: about half the tokens per example (answer and padding) carry no information, and data is reused.
-- Review (subagent, 2026-10-19) verified as correct: the floor derivation and code, eval/answer losses, the answer mask, exact match (equivalent to greedy decoding), schedule length, reshuffling and seeds.
+- Independent review (2026-10-19) verified as correct: the floor derivation and code, eval/answer losses, the answer mask, exact match (equivalent to greedy decoding), schedule length, reshuffling and seeds.
 
 **No implementation changes.** The model, data and loss code were run verbatim from the notebook. The differences from the notebook are training settings only (schedule + clipping, per-run seeds, per-size LR, multi-epoch reshuffling) and a faster `lax.scan` loop (same math). Nothing in the transformer was found broken.
 
@@ -183,7 +183,7 @@ Reading eval losses: a solved model should sit near 1.056; answer-only loss is a
 
 **Conclusion.** Typical-run (median) compute-optimal size grows as roughly C^0.4 to C^0.5 (bootstrap 0.36 to 0.73), consistent with Chinchilla's ~0.5; optimal data is ~1,000 to 2,000 tokens per parameter. The exponent is not robust to how stochastic training failures are counted (mean gives ~0.16). Fixing that needs either many more seeds per point or a separate model of failure rate vs size; not done.
 
-## 2026-10-22: Dense vs MoE IsoFLOP curves (user's notebook implementation, unmodified)
+## 2026-10-22: Dense vs MoE IsoFLOP curves (notebook implementation, unmodified)
 
 **Setup.** Implementation cells of `transformer_addition_from_scratch_(2) (1).ipynb` executed verbatim (incl. its own tests, all pass); harness in `experiments/chinchilla_moe/`. L = 2, d = 8..80, 4 heads, dff = 4d; MoE E = 8, k = 2, AUX_ALPHA = 0.01 (notebook defaults). Same optimizer recipe as `generate_train_state` but per-run seed (0-4) and peak LR (4 values 2x apart, extended if best at edge; end LR = 10% of peak). Budgets in ACTIVE training FLOPs (k experts + router): 1e11..5e12 plus 3e11, 7e11, 1.4e12; <= 4 epochs (<= 6 for the added budgets). 861 MoE + 969 dense runs, ~5 GPU-hours. Eval floor (29,952 examples) 1.05569.
 

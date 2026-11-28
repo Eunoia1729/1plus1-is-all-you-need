@@ -1,8 +1,8 @@
-"""Harness around the user's notebook. Implementation cells are exec'd VERBATIM; nothing here re-implements the model,
+"""Harness around the project notebook. Implementation cells are exec'd VERBATIM; nothing here re-implements the model,
 the MoE, the loss, the train step, the scan training loop, or the evaluation."""
 import json, math, time, io, contextlib
 import numpy as np
-NB = "user_nb.ipynb"
+NB = "notebook_snapshot.ipynb"
 IMPL_CELLS = [3, 4, 5, 6, 7, 8, 9, 12, 14, 16, 18, 19, 21, 22, 25, 26, 28, 29, 30, 31]   # data, models, MoE, train step, loop, eval
 TEST_CELLS = [10, 13, 15, 17, 20, 23, 27]                                               # the notebook's own tests
 _cells = json.load(open(NB))["cells"]
