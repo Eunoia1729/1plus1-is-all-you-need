@@ -2,7 +2,7 @@
 
 **Compute-optimal scaling of dense and mixture-of-experts transformers on three-digit addition.**
 
-📄 **Paper:** [1 + 1 Is All You Need](https://eunoia1729.github.io/1plus1-is-all-you-need/paper/) (source: [`docs/paper/index.html`](docs/paper/index.html))
+📄 **Paper:** [1 + 1 Is All You Need](https://eunoia1729.github.io/1plus1-is-all-you-need/paper/)
 
 We train small decoder-only transformers, written from scratch in JAX/Flax/Optax, to complete strings like `354+122=476`, and measure Chinchilla-style compute-optimal scaling for a dense model and a mixture-of-experts (MoE) model with 8 experts and top-2 routing. The task has an exactly computable irreducible loss (1.0557 nats/token), so the reducible part of the loss can be measured directly. The study spans about 3,400 training runs on a single laptop GPU.
 
