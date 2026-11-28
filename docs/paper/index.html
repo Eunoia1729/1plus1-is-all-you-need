@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1 + 1 Is All You Need</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* Layout: a single-column conference paper set on a white sheet over a grey desk; deliberately one (paper) look in both themes. */
+:root {
+  --desk: #e6e8ea;
+  --sheet: #ffffff;
+  --ink: #111111;
+  --muted: #4a4a4a;
+  --rule: #b9b9b9;
+  --link: #1f3f8f;
+  --font-text: "STIX Two Text", "Times New Roman", Times, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+body { background: var(--desk); color: var(--ink); font-family: var(--font-text); font-size: 17px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 56px; }
+.sheet { max-width: 50rem; margin: 0 auto; background: var(--sheet); box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 8px 24px rgba(0,0,0,.06);
+  padding: clamp(24px, 6vw, 72px) clamp(20px, 7vw, 84px); display: flex; flex-direction: column; gap: 0.75rem; }
+.sheet > * { margin: 0; min-width: 0; }
+.title-block { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; text-align: center; padding-bottom: 0.6rem; }
+h1 { font-size: clamp(1.6rem, 4.2vw, 2.1rem); font-weight: 700; line-height: 1.2; margin: 0; text-wrap: balance; }
+.title-block .sub { font-size: 1.1rem; margin: 0; text-wrap: balance; }
+.authors { display: flex; flex-direction: column; gap: 0.1rem; font-size: 1rem; }
+.authors .name { font-weight: 600; }
+.authors .aff, .authors .mono { color: var(--muted); font-size: 0.92rem; }
+.abstract { width: min(100%, 38rem); align-self: center; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.95rem; }
+.abstract h2 { justify-content: center; font-size: 1.15rem; margin: 0; }
+.abstract p { text-align: justify; hyphens: auto; margin: 0; }
+h2 { font-size: 1.25rem; font-weight: 700; margin-top: 1.1rem; display: flex; gap: 0.75rem; text-wrap: balance; }
+h3 { font-size: 1.05rem; font-weight: 700; margin-top: 0.5rem; display: flex; gap: 0.6rem; }
+p { text-align: justify; hyphens: auto; }
+p.cont { text-indent: 0; }
+.run { font-weight: 700; }
+ul, ol { margin: 0; padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0.25rem; }
+li { text-align: justify; hyphens: auto; }
+code, .mono { font-family: var(--font-mono); font-size: 0.84em; }
+cite { font-style: normal; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+math { font-size: 1.08em; }
+.display { display: flex; justify-content: center; align-items: center; gap: 1rem; overflow-x: auto; padding-block: 0.4rem; }
+.display .eqnum { color: var(--muted); }
+figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.45rem; }
+figure .plate { overflow-x: auto; }
+figure img { display: block; width: 100%; min-width: 34rem; height: auto; }
+figcaption, caption { font-size: 0.9rem; text-align: justify; hyphens: auto; }
+figcaption b, caption b { font-weight: 700; }
+.table-wrap { overflow-x: auto; display: flex; justify-content: center; }
+table { border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums lining-nums; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+caption { caption-side: top; padding-bottom: 0.45rem; }
+th, td { padding: 0.28rem 0.9rem; text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-weight: 700; border-bottom: 1px solid var(--ink); }
+td.b { font-weight: 700; }
+.refs { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem; padding: 0; list-style: none; }
+.refs li { display: grid; grid-template-columns: 2.2rem 1fr; text-align: left; }
+.refs li > span:first-child { color: var(--muted); }
+.refs li > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.footnote { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 0.4rem; width: 40%; min-width: 12rem; }
+.appendix-title { margin-top: 1.6rem; }
+@media (max-width: 560px) { body { font-size: 16px; padding-block: 0 0; padding-left: 0; padding-right: 0; } .sheet { box-shadow: none; } p, li, .abstract p { text-align: left; } }
+</style>
+
+<article class="sheet">
+<div class="title-block">
+  <h1>1 + 1 Is All You Need: Compute-Optimal Scaling of Dense and Mixture-of-Experts Transformers on Three-Digit Addition</h1>
+  <div class="authors">
+    <span class="name">Eunoia1729</span>
+    <span class="aff">Independent</span>
+    <span class="mono">github.com/Eunoia1729/1plus1-is-all-you-need</span>
+  </div>
+</div>
+
+<section class="abstract" aria-label="Abstract">
+  <h2>Abstract</h2>
+  <p>We study compute-optimal scaling in the style of Chinchilla on a small algorithmic task: completing three-digit addition strings with decoder-only transformers written from scratch in JAX. Because the data are uniform over operand pairs, the task has an exactly computable irreducible loss (1.0557 nats per token), which lets us measure the reducible part of the loss directly. Across about 3,400 training runs on a single laptop GPU, compute-optimal dense models scale as <i>N</i><sub>opt</sub> ∝ <i>C</i><sup>0.51</sup> (90% bootstrap interval 0.38–0.70), consistent with an even split between parameters and data. A mixture-of-experts model with 8 experts and top-2 routing scales as <i>C</i><sup>0.60</sup> (0.29–0.80) in active parameters, indistinguishable from dense, and reaches equal loss with 1.1–1.3× less active compute. Optimal training uses about 1,000–2,700 tokens per active parameter. Reliable measurement required a decayed learning rate with gradient clipping, per-size learning-rate tuning, a fixed depth and five seeds per point, because runs either learn the arithmetic abruptly or stay stuck. Finally, we show that renormalizing the top-<i>k</i> softmax gives the router zero task gradient at <i>k</i> = 1, which makes that mixture-of-experts worse than a dense model with the same compute.</p>
+</section>
+
+<h2><span>1</span><span>Introduction</span></h2>
+<p>Scaling laws describe how loss falls with model size <i>N</i>, data <i>T</i> and compute <i>C</i> ≈ 6<i>NT</i> <cite>[<a href="#r2">2</a>]</cite>. Chinchilla <cite>[<a href="#r1">1</a>]</cite> showed that, for a fixed compute budget, parameters and training tokens should grow at roughly the same rate, <i>N</i><sub>opt</sub> ∝ <i>C</i><sup>0.5</sup>. Mixture-of-experts (MoE) models <cite>[<a href="#r3">3</a>, <a href="#r4">4</a>, <a href="#r5">5</a>]</cite> decouple parameters from per-token compute, which raises the question of whether the same allocation rule holds for their active parameters <cite>[<a href="#r8">8</a>]</cite>.</p>
+<p>We reproduce this methodology end to end at a scale where every run takes seconds: a transformer learning three-digit addition, following an exercise proposed by Feinberg <cite>[<a href="#r9">9</a>]</cite>. Small scale makes it cheap to run many seeds, which turns out to matter: the training dynamics of this task are noisy enough that single runs can mislead. Our contributions are:</p>
+<ul>
+  <li>an exact irreducible loss for the task, used to fit reducible loss on a log scale;</li>
+  <li>a set of measurement fixes (schedule, clipping, per-size learning rates, fixed depth, multiple seeds) and an ablation showing why each matters;</li>
+  <li>IsoFLOP estimates of compute-optimal scaling for dense and MoE models, with bootstrap intervals;</li>
+  <li>a diagnosis of a top-1 gating pitfall that silently disables router learning.</li>
+</ul>
+
+<h2><span>2</span><span>Setup</span></h2>
+<h3><span>2.1</span><span>Task and data</span></h3>
+<p>Every pair (<i>i</i>, <i>j</i>) with 0 ≤ <i>i</i>, <i>j</i> ≤ 999 becomes the string <code>i+j=s</code> with <i>s</i> = <i>i</i> + <i>j</i>, left-justified to 12 characters with spaces. This gives 10<sup>6</sup> problems over a 13-token vocabulary (ten digits, <code>+</code>, <code>=</code> and space). After a fixed shuffle, 97% of problems are used for training and 3% for evaluation (29,952 after truncation to whole batches). The model reads 11 tokens and predicts the next 11, and the loss is the mean cross-entropy over all 11 positions.</p>
+<h3><span>2.2</span><span>Models</span></h3>
+<p>We use a pre-norm decoder-only transformer with tied input and output embeddings, sinusoidal positions, 4 attention heads and a Swish feed-forward network of width 4<i>d</i>. The MoE variant replaces every feed-forward network with <i>E</i> = 8 experts of the same size and a linear router. It selects the top <i>k</i> = 2 experts by logit, weights them by a softmax over the selected logits, and adds a Switch-style load-balancing loss <cite>[<a href="#r4">4</a>]</cite> with coefficient 0.01. Unless stated otherwise, models have <i>L</i> = 2 layers and width <i>d</i> ∈ {8, …, 80}. All experiments execute the model, loss and training-step code exactly as implemented; the experiment harness only chooses configurations, seeds, learning rates and budgets, and reads metrics.</p>
+<h3><span>2.3</span><span>Training</span></h3>
+<p>We train with AdamW (weight decay 10<sup>−4</sup>) and batch size 256, using linear warmup over the first 5% of steps, cosine decay to 10% of the peak learning rate and gradient clipping at global norm 1.0. The schedule length is set from each run's own step count. Data are reshuffled on every pass. Full hyperparameters are listed in Appendix A.</p>
+<h3><span>2.4</span><span>Irreducible loss</span></h3>
+<p>The operand digits are random, so no model can reach zero loss. Since the string is a bijection of (<i>i</i>, <i>j</i>), the chain rule of entropy gives the floor exactly. Writing <i>c</i><sub>0</sub> for the first character, which is never predicted:</p>
+<div class="display" role="math" aria-label="floor equals the entropy of i and j minus the entropy of the first character, divided by 11, which is 1.0557 nats per token">
+  <math display="block">
+    <mrow>
+      <msub><mi>ℒ</mi><mo>*</mo></msub><mo>=</mo>
+      <mfrac>
+        <mrow><mi>H</mi><mo>(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>)</mo><mo>−</mo><mi>H</mi><mo>(</mo><msub><mi>c</mi><mn>0</mn></msub><mo>)</mo></mrow>
+        <mn>11</mn>
+      </mfrac>
+      <mo>=</mo>
+      <mfrac>
+        <mrow><mn>13.8155</mn><mo>−</mo><mn>2.2029</mn></mrow>
+        <mn>11</mn>
+      </mfrac>
+      <mo>=</mo><mn>1.0557</mn>
+    </mrow>
+  </math>
+  <span class="eqnum">(1)</span>
+</div>
+<p class="cont">Here <i>H</i>(<i>i</i>, <i>j</i>) = ln 10<sup>6</sup>, and <i>H</i>(<i>c</i><sub>0</sub>) follows from <i>P</i>(<i>c</i><sub>0</sub> = <i>d</i>) = 0.111 for <i>d</i> = 1, …, 9 and 0.001 for <i>d</i> = 0. A perfect adder attains ℒ<sub>*</sub> with zero loss on the answer. We report the <span class="run">reducible loss</span> ℒ − ℒ<sub>*</sub> and fit its logarithm. On a raw-loss axis, curves near the floor look flat even when their reducible loss differs by an order of magnitude.</p>
+<h3><span>2.5</span><span>Compute accounting</span></h3>
+<p>Training FLOPs per token are three times the forward pass: attention projections (8<i>d</i><sup>2</sup> per layer), attention scores (4<i>Sd</i> with <i>S</i> = 11), feed-forward (16<i>d</i><sup>2</sup> per active expert), the router (2<i>dE</i>) and the tied output layer (2<i>dV</i>). For MoE we count <span class="run">active</span> compute, meaning <i>k</i> experts plus the router, which is what a sparse implementation would spend. The tested implementation evaluates all experts and masks the result, which computes the same function at about <i>E</i>/<i>k</i> times the feed-forward cost in wall-clock time.</p>
+
+<h2><span>3</span><span>Making a Training Run Measurable</span></h2>
+<p>Initial sweeps produced IsoFLOP curves that zigzagged. We identified and removed four sources of variance before fitting any scaling law.</p>
+<p><span class="run">Schedule and clipping.</span> At a constant learning rate, eval loss jumped by 0.2–0.3 within the last 100 steps of about half the runs, so the reported final loss depended on when the run happened to stop. Table 1 ablates the components with 6 seeds per variant. Clipping removes the outliers and cosine decay removes end-of-run noise. Together they reduce the seed standard deviation by more than 20×. Warmup alone did not help at this scale.</p>
+<div class="table-wrap"><table>
+  <caption><b>Table 1:</b> Final eval loss by optimizer variant (<i>d</i> = 128, <i>L</i> = 10, 275 steps; mean ± s.d. over 6 seeds). A spike is an eval-loss swing above 0.15 within the last 100 steps.</caption>
+  <thead><tr><th>Variant</th><th>Final loss</th><th>Worst seed</th><th>Spiky runs</th></tr></thead>
+  <tbody>
+    <tr><td>Constant learning rate</td><td>1.790 ± 0.158</td><td>2.137</td><td>3/6</td></tr>
+    <tr><td>Warmup only</td><td>1.726 ± 0.027</td><td>1.765</td><td>2/6</td></tr>
+    <tr><td>Warmup + cosine decay</td><td>1.708 ± 0.013</td><td>1.728</td><td>1/6</td></tr>
+    <tr><td>Cosine decay only</td><td>1.684 ± 0.038</td><td>1.731</td><td>0/6</td></tr>
+    <tr><td>Gradient clipping only</td><td>1.663 ± 0.049</td><td>1.754</td><td>0/6</td></tr>
+    <tr><td>Warmup + decay + clipping</td><td class="b">1.628 ± 0.007</td><td class="b">1.639</td><td>1/6</td></tr>
+  </tbody>
+</table></div>
+<p><span class="run">Learning rate depends on width.</span> The best peak learning rate falls with width, from about 2×10<sup>−2</sup>–8×10<sup>−2</sup> at <i>d</i> = 8 to about 3×10<sup>−3</sup>–10<sup>−2</sup> at <i>d</i> = 48. A single learning rate would handicap one end of every IsoFLOP curve. Each point therefore tries four peak learning rates spaced 2× apart, extending the range when the best lies at an edge. The learning rate is chosen on seeds 0–2, and seeds 3–4 are then added at the chosen value.</p>
+<p><span class="run">Depth confounds size.</span> One-layer models are qualitatively worse at addition than two-layer models of similar size. At 3×10<sup>12</sup> FLOPs, a 28k-parameter one-layer model reached 1.21, while a 38k-parameter two-layer model reached 1.067. Mixing depths along an IsoFLOP curve produces zigzags, so the final sweeps fix <i>L</i> = 2 and vary only <i>d</i>.</p>
+<p><span class="run">Abrupt learning.</span> Runs sit on a plateau near ℒ ≈ 1.55, where the model has learned the format but cannot add, and then drop sharply. This resembles the phase transitions reported for algorithmic tasks <cite>[<a href="#r7">7</a>]</cite>. When the drop happens varies by seed. Two seeds of one MoE configuration left the plateau at about step 650 and about step 1,500, and at a fixed budget finished at 1.064 and 1.162. GPU non-determinism adds to this: the same seed run twice can land on either side. Lowering the learning rate delays the drop for every seed without reducing the spread. We use the median of 5 seeds at every point and report seed-bootstrap intervals.</p>
+
+<h2><span>4</span><span>Dense Scaling</span></h2>
+<p>For each budget <i>C</i>, we train models of several widths for <i>T</i> = <i>C</i>/(FLOPs per token) tokens. We then fit a parabola to log(ℒ − ℒ<sub>*</sub>) against log <i>N</i> using up to five points around the minimum (Chinchilla approach 2 <cite>[<a href="#r1">1</a>]</cite>), and keep a budget only if its fitted minimum is interior. Figure 1 shows the resulting curves.</p>
+<figure>
+  <div class="plate"><img src="../moe_isoflop_curves.png" alt="IsoFLOP curves for MoE (top row) and dense (bottom row): eval loss and reducible loss against active parameters, one curve per compute budget, with fitted parabolas and starred optima."></div>
+  <figcaption><b>Figure 1:</b> IsoFLOP curves for MoE (top) and dense (bottom). Left: eval loss, with the irreducible loss dotted. Right: reducible loss on a log scale. Points are medians over 5 seeds; bars span the minimum to the maximum seed. Bold curves are parabola fits near each minimum; stars mark the fitted optima.</figcaption>
+</figure>
+<p>All nine dense budgets between 10<sup>11</sup> and 5×10<sup>12</sup> FLOPs have interior minima. They give <i>N</i><sub>opt</sub> ∝ <i>C</i><sup>0.51</sup>, with a 90% seed-bootstrap interval of 0.38–0.70. Across variations of the fit (window of 3, 5 or 7 points; raw versus log loss; dropping any single budget), the exponent stays within 0.49–0.62. An earlier sweep with independently written training code gave 0.45 (interval 0.36–0.73). Both agree with the Chinchilla value of about 0.5 <cite>[<a href="#r1">1</a>]</cite>.</p>
+<p>At the optimum, models train on about 1,000–2,700 tokens per parameter (median about 2,000), two orders of magnitude above the roughly 20 reported for language <cite>[<a href="#r1">1</a>]</cite>. The figures are not directly comparable, because the answer and padding positions carry no information and the smallest models reuse data. The order of magnitude is robust, however: small models learning an algorithm need many examples per parameter. The task saturates from about 2×10<sup>12</sup> FLOPs, where models exceed 99% exact-match accuracy, so the usable range spans roughly 1.5 decades of compute.</p>
+
+<h2><span>5</span><span>Dense Versus Mixture-of-Experts</span></h2>
+<p>Figure 2 compares the two architectures at equal active compute.</p>
+<figure>
+  <div class="plate"><img src="../moe_dense_vs_moe.png" alt="Four panels comparing dense and MoE: compute-optimal active parameters and tokens against compute, the best reducible loss per budget, and exact-match accuracy of the best model per budget."></div>
+  <figcaption><b>Figure 2:</b> Dense (blue) versus MoE with <i>E</i> = 8, <i>k</i> = 2 (red). Top: compute-optimal active parameters and tokens against active compute. Bottom left: best median reducible loss per budget. Bottom right: exact-match accuracy of that model.</figcaption>
+</figure>
+<p><span class="run">Allocation.</span> MoE's compute-optimal active parameters scale as <i>C</i><sup>0.60</sup> (interval 0.29–0.80, five interior budgets), indistinguishable from dense. At a given active compute, both architectures prefer about the same active size.</p>
+<p><span class="run">Efficiency.</span> Matching MoE's best loss requires 1.1–1.3× the compute with a dense model between 2×10<sup>11</sup> and 2×10<sup>12</sup> FLOPs. MoE is worse at 10<sup>11</sup> and clearly better at 5×10<sup>12</sup> (reducible loss 0.0012 versus 0.0029). Exact-match accuracy is nearly identical throughout.</p>
+<p><span class="run">Routing and saturation.</span> The busiest expert receives 14–20% of tokens, against the ideal 12.5%, so the balancing loss works. MoE reaches the floor sooner per active FLOP, so fewer budgets have interior minima. Below 3×10<sup>11</sup> the optimum is the smallest feasible width, and above 2×10<sup>12</sup> the curves are flat.</p>
+
+<h2><span>6</span><span>A Top-1 Gating Pitfall</span></h2>
+<p>The tested router takes the softmax over the <i>k</i> selected logits. For <i>k</i> ≥ 2 this equals a softmax over all experts renormalized to the selected set. For <i>k</i> = 1, however, the softmax of a single value is identically 1, so the gate is independent of the router's parameters. We confirm this directly: with <i>k</i> = 1 the router's gradient from the cross-entropy is exactly 0 (1.92 for <i>k</i> = 2). Its only signal is the balancing loss, so it learns a perfectly even split (largest expert share 0.125–0.126) that ignores which expert would help. Table 2 shows the consequence.</p>
+<div class="table-wrap"><table>
+  <caption><b>Table 2:</b> Best reducible loss per budget at equal active compute (median of 5 seeds; lower is better).</caption>
+  <thead><tr><th>Active compute</th><th>Dense</th><th>MoE, <i>k</i> = 2</th><th>MoE, <i>k</i> = 1</th></tr></thead>
+  <tbody>
+    <tr><td>5×10<sup>11</sup></td><td>0.045</td><td class="b">0.032</td><td>0.040</td></tr>
+    <tr><td>1×10<sup>12</sup></td><td>0.015</td><td class="b">0.009</td><td>0.031</td></tr>
+    <tr><td>2×10<sup>12</sup></td><td>0.0046</td><td class="b">0.0043</td><td>0.011</td></tr>
+  </tbody>
+</table></div>
+<p>At <i>k</i> = 1 the MoE uses the same active compute as dense and has 8× the feed-forward parameters, yet its reducible loss is 2.1–2.4× higher at the two larger budgets. Using the Switch Transformer gate <cite>[<a href="#r4">4</a>]</cite> fixes this: a softmax over all experts, keeping the top probability without renormalizing. It leaves <i>k</i> ≥ 2 unchanged.</p>
+<figure>
+  <div class="plate"><img src="../moe_k1_compare.png" alt="Three panels, one per compute budget, showing reducible loss against active parameters for dense, MoE k=2 and MoE k=1, with interquartile bars and individual seeds."></div>
+  <figcaption><b>Figure 3:</b> MoE with <i>k</i> = 1 (green) against <i>k</i> = 2 (red) and dense (blue) at three budgets. Points are medians, bars are interquartile ranges, and faint dots are individual seeds.</figcaption>
+</figure>
+
+<h2><span>7</span><span>Additional Findings</span></h2>
+<p><span class="run">Data reuse.</span> Training a configuration at fixed compute on half of the data (twice the epochs) changed the median loss by −0.0006 to +0.008 at 3, 4 and 6 epochs, within seed noise. This is consistent with reports that a few epochs of repetition are nearly as good as fresh data <cite>[<a href="#r6">6</a>]</cite>. Models of 5k–40k parameters also lack the capacity to memorize answers to 970k problems.</p>
+<p><span class="run">Parametric fits.</span> Fitting ℒ = <i>E</i> + <i>A</i>/<i>N</i><sup>α</sup> + <i>B</i>/<i>T</i><sup>β</sup> (Chinchilla approach 3) gives an exponent of 0.17 with <i>E</i> fixed at ℒ<sub>*</sub>. With <i>E</i> free, the fit runs to the boundary of its allowed range. The abrupt solve-or-stuck dynamics are not a smooth power law, so we rely on approach 2.</p>
+<p><span class="run">Mean versus median.</span> In one dense sweep, averaging over seeds instead of taking the median changed the exponent from 0.45 to 0.16, because larger models at a fixed budget got stuck more often. In the repeat sweep the two agreed (0.51 versus 0.57). The median describes a typical successful run, while the mean also counts the probability of failure.</p>
+
+<h2><span>8</span><span>Limitations</span></h2>
+<p>Optimal models have only about 4k–25k active parameters, and the usable compute range spans about 1.5 decades, so each exponent carries an interval of roughly ±0.15 or wider. We study one family per architecture (<i>L</i> = 2; <i>E</i> = 8, <i>k</i> = 2). Optima use up to 2.5 epochs and some points up to 6, which departs from the fresh-data assumption, although direct tests showed no effect. In 96.7% of eval problems the mirrored pair (<i>b</i> + <i>a</i>) occurs in training. Train and eval loss agree, so this is unlikely to distort the curves, but the eval set is not strictly held out. MoE compute is counted as active compute; realizing the advantage in wall-clock time requires a sparse kernel.</p>
+
+<h2><span>9</span><span>Conclusion</span></h2>
+<p>Even on a toy algorithmic task, compute-optimal dense scaling lands near the Chinchilla split of <i>C</i><sup>0.5</sup>. A mixture-of-experts model follows the same allocation rule in active parameters and gains a modest, consistent compute advantage. Most of the effort lay in measurement rather than modelling: making single runs reproducible and knowing the exact loss floor did more for the result than any modelling choice. Practitioners should also check that their router receives gradient from the task loss, because renormalizing a top-1 softmax quietly turns it into a load balancer.</p>
+
+<h2><span></span><span>References</span></h2>
+<ol class="refs">
+  <li id="r1"><span>[1]</span><span>J. Hoffmann et al. Training compute-optimal large language models. <i>Advances in Neural Information Processing Systems</i>, 2022.</span></li>
+  <li id="r2"><span>[2]</span><span>J. Kaplan et al. Scaling laws for neural language models. <i>arXiv:2001.08361</i>, 2020.</span></li>
+  <li id="r3"><span>[3]</span><span>N. Shazeer et al. Outrageously large neural networks: The sparsely-gated mixture-of-experts layer. <i>International Conference on Learning Representations</i>, 2017.</span></li>
+  <li id="r4"><span>[4]</span><span>W. Fedus, B. Zoph and N. Shazeer. Switch Transformers: Scaling to trillion parameter models with simple and efficient sparsity. <i>Journal of Machine Learning Research</i>, 2022.</span></li>
+  <li id="r5"><span>[5]</span><span>D. Lepikhin et al. GShard: Scaling giant models with conditional computation and automatic sharding. <i>International Conference on Learning Representations</i>, 2021.</span></li>
+  <li id="r6"><span>[6]</span><span>N. Muennighoff et al. Scaling data-constrained language models. <i>Advances in Neural Information Processing Systems</i>, 2023.</span></li>
+  <li id="r7"><span>[7]</span><span>A. Power et al. Grokking: Generalization beyond overfitting on small algorithmic datasets. <i>arXiv:2201.02177</i>, 2022.</span></li>
+  <li id="r8"><span>[8]</span><span>A. Clark et al. Unified scaling laws for routed language models. <i>International Conference on Machine Learning</i>, 2022.</span></li>
+  <li id="r9"><span>[9]</span><span>V. Feinberg. How to land a job at a frontier lab. <a href="https://vladfeinberg.com/2026/05/10/how-to-land-a-job-at-a-frontier-lab.html">vladfeinberg.com</a>, 2026.</span></li>
+</ol>
+
+<h2 class="appendix-title"><span>A</span><span>Experimental Details</span></h2>
+<div class="table-wrap"><table>
+  <caption><b>Table 3:</b> Hyperparameters of the final sweeps.</caption>
+  <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Layers / heads / feed-forward width</td><td>2 / 4 / 4<i>d</i></td></tr>
+    <tr><td>Width <i>d</i></td><td>8, 12, 16, 20, 24, 28, 32, 40, 48, 64, 80</td></tr>
+    <tr><td>MoE experts / active / balancing coefficient</td><td>8 / 2 / 0.01</td></tr>
+    <tr><td>Optimizer</td><td>AdamW, weight decay 10<sup>−4</sup></td></tr>
+    <tr><td>Schedule</td><td>5% linear warmup, cosine to 10% of peak</td></tr>
+    <tr><td>Gradient clipping</td><td>global norm 1.0</td></tr>
+    <tr><td>Peak learning rate</td><td>4 values spaced 2×, tuned per point</td></tr>
+    <tr><td>Batch size / sequence length</td><td>256 / 11</td></tr>
+    <tr><td>Budgets (active FLOPs)</td><td>10<sup>11</sup> to 5×10<sup>12</sup>, 9 values</td></tr>
+    <tr><td>Maximum epochs</td><td>4 (6 for 3×10<sup>11</sup>, 7×10<sup>11</sup>, 1.4×10<sup>12</sup>, 2×10<sup>12</sup>)</td></tr>
+    <tr><td>Seeds per point</td><td>5 (median reported)</td></tr>
+    <tr><td>Runs (dense / MoE <i>k</i>=2 / MoE <i>k</i>=1)</td><td>969 / 861 / 253</td></tr>
+    <tr><td>Hardware</td><td>one NVIDIA RTX 4060 Laptop GPU</td></tr>
+  </tbody>
+</table></div>
+<p>Including earlier sweeps and ablations, the study comprises about 3,400 runs and about 10 GPU-hours. Code, raw per-run results and a dated research log are available in the project repository.</p>
+</article>
